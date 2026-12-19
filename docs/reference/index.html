@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Reference Guide | workitcop</title>
+  <meta name="description" content="Enable individual checks for controller actions, exception handling, RSpec expectations and RuboCop extensions.">
+  <link rel="icon" href="../gem.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header>
+  <nav aria-label="Project">
+    <a class="brand" href="../"><img src="../gem.svg" width="36" height="36" alt="">workitcop</a>
+    <a href="https://github.com/ydah/workitcop">GitHub <span aria-hidden="true">↗</span></a>
+  </nav>
+</header>
+<main class="manual">
+  <aside><details open><summary>On this page</summary>
+<a href="#documentation">Documentation</a>
+<a href="#changelog">Changelog</a>
+<a href="#configuration">Configuration</a>
+<a href="#workitactionargs">Workit/ActionArgs</a>
+<a href="#workitnooprescue">Workit/NoopRescue</a>
+<a href="#workitrspecredundanthttpstatus">Workit/RSpecRedundantHttpStatus</a>
+<a href="#workitredundantbooleanconditional">Workit/RedundantBooleanConditional</a>
+<a href="#workitrestrictonsend">Workit/RestrictOnSend</a>
+</details></aside>
+  <article>
+    <h1>Reference Guide</h1>
+    <p>Based on the <a href="https://github.com/ydah/workitcop/blob/main/docs/modules/ROOT/pages/cops_workit.adoc">cop documentation</a> and <a href="https://github.com/ydah/workitcop/blob/main/config/default.yml">default configuration</a>. Check the <a href="https://rubygems.org/gems/workitcop">published version</a> for release availability.</p>
+<h2 id="documentation">Documentation</h2>
+<p>You can read a lot more about Workitcop in its <a href="https://ydah.github.io/docs.wkt">official docs</a>.</p>
+<h2 id="changelog">Changelog</h2>
+<p>Workitcop's changelog is available <a href="https://github.com/ydah/workitcop/blob/main/CHANGELOG.md">here</a>.</p>
+<h2 id="configuration">Configuration</h2>
+<p>In RuboCop 1.72 and later, add the plugin and select the cops you want in <code>.rubocop.yml</code>. All five cops are disabled by default.</p>
+<pre><code class="language-yaml">plugins:
+  - workitcop
+
+Workit/NoopRescue:
+  Enabled: true
+</code></pre>
+<p>Run <code>bundle exec rubocop</code> in the project. For earlier versions of RuboCop, load the extension with <code>require</code> instead of <code>plugins</code>.</p>
+<h2 id="workitactionargs">Workit/ActionArgs</h2>
+<p>Checks the configured controller actions for arguments. The default methods are <code>index</code>, <code>show</code>, <code>create</code>, <code>update</code>, <code>cancel</code> and <code>destroy</code>. Adjust <code>Include</code> and <code>ControllerMethods</code> to match your application.</p>
+<pre><code class="language-ruby">def index(foo:)
+  # Use the keyword argument in the action.
+end
+</code></pre>
+<h2 id="workitnooprescue">Workit/NoopRescue</h2>
+<p>Reports rescue clauses that silently ignore exceptions, including <code>foo rescue nil</code>. Handle the error or allow it to propagate.</p>
+<h2 id="workitrspecredundanthttpstatus">Workit/RSpecRedundantHttpStatus</h2>
+<p>Flags a duplicate HTTP status assertion when a schema check already checks the same status. Supports autocorrection.</p>
+<pre><code class="language-ruby">it &quot;rejects an invalid request&quot; do
+  subject
+  assert_schema_conform(400)
+end
+</code></pre>
+<h2 id="workitredundantbooleanconditional">Workit/RedundantBooleanConditional</h2>
+<p>Detects redundant conditions such as <code>true if x == y</code>. Supports autocorrection.</p>
+<h2 id="workitrestrictonsend">Workit/RestrictOnSend</h2>
+<p>Checks that a custom cop defines <code>RESTRICT_ON_SEND</code> when implementing <code>on_send</code> or <code>after_send</code>.</p>
+<pre><code class="language-ruby">RESTRICT_ON_SEND = %i[bad_method].freeze
+</code></pre>
+  </article>
+</main>
+<footer>
+  <a href="https://rubygems.org/gems/workitcop">RubyGems</a>
+  <a href="https://github.com/ydah/workitcop#readme">README</a>
+  <a href="https://github.com/ydah/workitcop/issues">Issues</a>
+</footer>
+</body>
+</html>

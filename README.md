@@ -1,5 +1,5 @@
 <h1 align="center">
-  <a href="https://ydah.github.io/workitcop/"><img src=".github/gem.svg" width="80" alt=""></a><br>
+  <a href="https://ydah.github.io/workitcop/"><img src="docs/gem.svg" width="80" alt=""></a><br>
   workitcop
 </h1>
 
@@ -9,13 +9,11 @@
   <a href="https://github.com/ydah/workitcop/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/ydah/workitcop/ci.yml?style=flat-square&amp;branch=main&amp;label=CI" alt="CI status"></a>
 </p>
 
-<p align="center"><a href="https://ydah.github.io/workitcop/">Website</a></p>
+<p align="center"><a href="https://ydah.github.io/workitcop/">Website</a> · <a href="https://ydah.github.io/workitcop/reference/">Reference Guide</a></p>
 
 <p align="center">
   <a href="#installation">Installation</a> · <a href="#documentation">Documentation</a> · <a href="#license">License</a>
 </p>
-
-
 
 A custom cop collection of working toolkits.
 
