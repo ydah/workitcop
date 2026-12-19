@@ -1,8 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" width="80" height="80">
-  <title>workitcop</title>
-  <path fill="#6f21a6" d="M22 4h36l19 23-6 33-31 18L9 60 3 27Z"/>
-  <path fill="#753bd8" d="M3 27 22 4h36l19 23-37-12Z"/>
-  <path fill="#64187b" d="M9 60 3 27l15 28 22 23Z"/>
-  <path fill="#7729d1" d="m71 60 6-33-15 28-22 23Z"/>
-  <path d="M25 40l10 10 21-23 M55 42v12H24V26h17" fill="none" stroke="white" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100" height="100" stroke-linecap="round" stroke-linejoin="round">
+  <title>workitcop — A wrench with a check mark</title>
+  <g transform="rotate(40 50 50)"><path fill="#38668D" d="M40 6V27L50 34 60 27V6Q89 27 61 46V82A11 11 0 0 1 39 82V46Q11 27 40 6Z"/><ellipse fill="#D6EEF6" cx="50" cy="82" rx="5" ry="5"/></g>
+  <path stroke="#15B28B" stroke-width="9" fill="none" d="M54 72 66 84 93 53"/>
 </svg>
